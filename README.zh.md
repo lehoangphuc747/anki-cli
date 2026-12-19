@@ -23,6 +23,27 @@ anki status
 
 支持 Windows、macOS 和 Linux（Python 3.8+）。Windows 没有 pipx 时用 `py -m pip install git+https://github.com/lehoangphuc747/anki-cli`。
 
+## 让 AI 代理帮你安装
+
+把下面的提示词复制给 Claude Code、Codex、Cursor、Gemini CLI 或任何 AI 代理，它会替你安装 Anki CLI：
+
+```text
+Install Anki CLI (made by ankivn.com) on this computer and check that it works.
+Repo: https://github.com/lehoangphuc747/anki-cli
+
+1. Check Python 3.8+ (python3 --version; on Windows: py --version).
+2. Install: pipx install git+https://github.com/lehoangphuc747/anki-cli
+   No pipx? Use: python3 -m pip install --user git+https://github.com/lehoangphuc747/anki-cli
+   (Windows: py -m pip install git+https://github.com/lehoangphuc747/anki-cli)
+3. Run: anki --version
+   If "anki" is not found, add the pipx/pip bin folder to PATH, or use: python3 -m anki_cli
+4. Anki must be open with the "Your Anki Connector" add-on (AnkiWeb code 345934930).
+   If `anki status` says it cannot reach Anki, tell me to install the add-on and restart Anki. Do not install anything else.
+5. Run: anki status   and show me the result.
+From now on use `anki --json <command>` for scripts; `anki --help` lists every command.
+Never write to my collection (import-reviews --write, call with a write action) without asking me first.
+```
+
 ## 命令
 | 命令 | 功能 |
 |---|---|

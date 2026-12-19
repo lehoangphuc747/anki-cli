@@ -23,6 +23,27 @@ Script và AI agent: thêm `--json` vào mọi lệnh. Mã thoát: 0 ok, 1 lỗi
 
 Chạy được trên Windows, macOS và Linux (Python 3.8+). Windows chưa có pipx thì dùng `py -m pip install git+https://github.com/lehoangphuc747/anki-cli`.
 
+## Nhờ AI agent cài giúp
+
+Chép prompt này cho Claude Code, Codex, Cursor, Gemini CLI hoặc AI agent bất kỳ, nó sẽ cài Anki CLI giúp bạn:
+
+```text
+Install Anki CLI (made by ankivn.com) on this computer and check that it works.
+Repo: https://github.com/lehoangphuc747/anki-cli
+
+1. Check Python 3.8+ (python3 --version; on Windows: py --version).
+2. Install: pipx install git+https://github.com/lehoangphuc747/anki-cli
+   No pipx? Use: python3 -m pip install --user git+https://github.com/lehoangphuc747/anki-cli
+   (Windows: py -m pip install git+https://github.com/lehoangphuc747/anki-cli)
+3. Run: anki --version
+   If "anki" is not found, add the pipx/pip bin folder to PATH, or use: python3 -m anki_cli
+4. Anki must be open with the "Your Anki Connector" add-on (AnkiWeb code 345934930).
+   If `anki status` says it cannot reach Anki, tell me to install the add-on and restart Anki. Do not install anything else.
+5. Run: anki status   and show me the result.
+From now on use `anki --json <command>` for scripts; `anki --help` lists every command.
+Never write to my collection (import-reviews --write, call with a write action) without asking me first.
+```
+
 ## Lệnh
 | Lệnh | Việc làm |
 |---|---|
