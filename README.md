@@ -1,0 +1,37 @@
+# Anki CLI
+
+[English](README.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+Command line for [Anki](https://apps.ankiweb.net), **made by [ankivn.com](https://ankivn.com)**.
+One Python file, no dependencies.
+
+## Requirements
+- Python 3.8+
+- Anki running with the **Your Anki Connector** add-on (AnkiWeb code `345934930`). Anki CLI talks to it on `127.0.0.1` port 8484, then 8766.
+
+## Install
+Download `anki.py` from the [latest release](../../releases/latest) and run it:
+```bash
+python3 anki.py status
+```
+Optional: `alias anki='python3 /path/to/anki.py'`.
+
+## Commands
+| Command | What it does |
+|---|---|
+| `status` | profile, card count, due now, unsynced? |
+| `decks [--due] [--depth N]` | deck tree with new / learning / review counts |
+| `profiles` | list profiles (`*` = open) |
+| `switch NAME` | switch profile (no sync) |
+| `rename-profile OLD NEW` | rename a profile (no sync) |
+| `actions [filter]` | list add-on actions (✎ = writes) |
+| `call ACTION [json]` | call any add-on action |
+| `import-reviews FILE [--write]` | record reviews done elsewhere from a JSON file; dry run unless `--write` |
+
+`import-reviews` file: `[{"cardId": 1, "ease": 3, "time": 1797400000000, "durationMs": 4000}]` (ease 1-4, time in unix ms).
+
+## Safety
+Writing commands change your open profile. Back up first, run the dry run, and use Anki's Edit › Undo if needed. Set `ANKIVN_URL` to force one address.
+
+## License
+MIT. Made by ankivn.com.

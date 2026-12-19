@@ -1,0 +1,37 @@
+# Anki CLI
+
+[English](README.md) · [Tiếng Việt](README.vi.md) · [中文](README.zh.md) · [日本語](README.ja.md) · [한국어](README.ko.md)
+
+[Anki](https://apps.ankiweb.net) 的命令行工具，**made by [ankivn.com](https://ankivn.com)**。
+单个 Python 文件，无需安装依赖。
+
+## 环境要求
+- Python 3.8 或更高版本
+- 正在运行的 Anki，并安装 **Your Anki Connector** 插件（AnkiWeb 代码 `345934930`）。Anki CLI 通过 `127.0.0.1` 的 8484 端口（其次 8766）与插件通信。
+
+## 安装
+从[最新发布版](../../releases/latest)下载 `anki.py` 并运行：
+```bash
+python3 anki.py status
+```
+可选：`alias anki='python3 /路径/anki.py'`。
+
+## 命令
+| 命令 | 功能 |
+|---|---|
+| `status` | 配置文件、卡片数、今日到期、是否未同步 |
+| `decks [--due] [--depth N]` | 牌组树及新卡 / 学习中 / 复习数量 |
+| `profiles` | 列出配置文件（`*` 表示当前打开） |
+| `switch 名称` | 切换配置文件（不同步） |
+| `rename-profile 旧名 新名` | 重命名配置文件（不同步） |
+| `actions [关键字]` | 列出插件操作（✎ 表示会写入） |
+| `call ACTION [json]` | 调用任意插件操作 |
+| `import-reviews 文件 [--write]` | 从 JSON 文件记录在别处完成的复习；默认仅试运行，加 `--write` 才真正写入 |
+
+`import-reviews` 文件格式：`[{"cardId": 1, "ease": 3, "time": 1797400000000, "durationMs": 4000}]`（ease 为 1-4，time 为 Unix 毫秒）。
+
+## 安全
+写入类命令会修改当前打开的配置文件。请先备份、先试运行，必要时使用 Anki 的 编辑 › 撤销。设置 `ANKIVN_URL` 可强制使用某个地址。
+
+## 许可证
+MIT。Made by ankivn.com。
