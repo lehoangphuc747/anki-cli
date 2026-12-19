@@ -21,6 +21,8 @@ Or run the single file without installing: `python3 anki_cli.py status`.
 
 Scripts and AI agents: add `--json` to any command. Exit codes: 0 ok, 1 Anki error, 2 usage, 3 Anki unreachable. Tab completion: `eval "$(anki completion bash)"` (also zsh, fish).
 
+Windows, macOS and Linux all work (Python 3.8+). On Windows use `py -m pip install git+https://github.com/lehoangphuc747/anki-cli` if you have no pipx.
+
 ## Commands
 | Command | What it does |
 |---|---|

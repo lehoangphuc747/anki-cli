@@ -21,6 +21,8 @@ Hoặc chạy thẳng một file, không cần cài: `python3 anki_cli.py status
 
 Script và AI agent: thêm `--json` vào mọi lệnh. Mã thoát: 0 ok, 1 lỗi từ Anki, 2 dùng sai, 3 không nối được Anki. Gợi ý Tab: `eval "$(anki completion bash)"` (cả zsh, fish).
 
+Chạy được trên Windows, macOS và Linux (Python 3.8+). Windows chưa có pipx thì dùng `py -m pip install git+https://github.com/lehoangphuc747/anki-cli`.
+
 ## Lệnh
 | Lệnh | Việc làm |
 |---|---|

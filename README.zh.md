@@ -21,6 +21,8 @@ anki status
 
 脚本和 AI 代理：任何命令加 `--json`。退出码：0 成功，1 Anki 报错，2 用法错误，3 连不上 Anki。Tab 补全：`eval "$(anki completion bash)"`（也支持 zsh、fish）。
 
+支持 Windows、macOS 和 Linux（Python 3.8+）。Windows 没有 pipx 时用 `py -m pip install git+https://github.com/lehoangphuc747/anki-cli`。
+
 ## 命令
 | 命令 | 功能 |
 |---|---|

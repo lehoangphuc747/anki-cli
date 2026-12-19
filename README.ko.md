@@ -21,6 +21,8 @@ anki status
 
 스크립트와 AI 에이전트는 모든 명령에 `--json`을 붙입니다. 종료 코드: 0 성공, 1 Anki 오류, 2 사용법 오류, 3 Anki에 연결 불가. 탭 완성: `eval "$(anki completion bash)"` (zsh, fish도 가능).
 
+Windows, macOS, Linux 모두 지원합니다(Python 3.8+). Windows에서 pipx가 없으면 `py -m pip install git+https://github.com/lehoangphuc747/anki-cli`.
+
 ## 명령
 | 명령 | 기능 |
 |---|---|

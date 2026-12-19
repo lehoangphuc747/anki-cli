@@ -184,6 +184,7 @@ def cmd_import(a):
 COMPLETION = {
     'bash': '_anki() { local c; c=$(anki completion --words "${COMP_WORDS[@]:1:COMP_CWORD-1}" 2>/dev/null); COMPREPLY=($(compgen -W "$c" -- "${COMP_WORDS[COMP_CWORD]}")); }\ncomplete -F _anki anki',
     'zsh': '_anki() { reply=(${(f)"$(anki completion --words ${words[2,CURRENT-1]} 2>/dev/null | tr " " "\\n")"}); }\ncompctl -K _anki anki',
+    'powershell': 'Register-ArgumentCompleter -Native -CommandName anki -ScriptBlock { param($w, $ast) $t = @($ast.CommandElements | Select-Object -Skip 1 | ForEach-Object { $_.ToString() }); if ($t.Count -gt 0 -and $t[-1] -eq $w) { $t = $t[0..($t.Count-2)] }; (anki completion --words @t) -split " " | Where-Object { $_ -like "$w*" } | ForEach-Object { [System.Management.Automation.CompletionResult]::new($_, $_, "ParameterValue", $_) } }',
     'fish': 'complete -c anki -f -a "(anki completion --words (commandline -opc)[2..-1] | string split \' \')"',
 }
 
@@ -198,7 +199,7 @@ def cmd_completion(a):
     elif a.shell:
         print(COMPLETION[a.shell])
     else:
-        raise CliError('usage: anki completion bash|zsh|fish   (e.g. eval "$(anki completion bash)")', 2)
+        raise CliError('usage: anki completion bash|zsh|fish|powershell   (e.g. eval "$(anki completion bash)")', 2)
 
 
 def build():
@@ -256,6 +257,9 @@ def build():
 
 
 def main(argv=None):
+    for st in (sys.stdout, sys.stderr):  # Windows consoles default to cp1252/cp936...: never crash on Vietnamese, ✎, ·
+        if hasattr(st, 'reconfigure'):
+            st.reconfigure(encoding='utf-8', errors='replace')
     ap = build()
     a = ap.parse_args(argv)
     for k, v in dict(json=False, url=None, timeout=None, quiet=False).items():  # global flags may come before or after the command

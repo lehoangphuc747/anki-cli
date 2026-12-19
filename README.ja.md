@@ -21,6 +21,8 @@ anki status
 
 スクリプトや AI エージェントは任意のコマンドに `--json` を付けます。終了コード: 0 成功、1 Anki エラー、2 使い方の誤り、3 Anki に接続できない。タブ補完: `eval "$(anki completion bash)"`（zsh、fish も可）。
 
+Windows・macOS・Linux で動作します（Python 3.8+）。Windows で pipx がなければ `py -m pip install git+https://github.com/lehoangphuc747/anki-cli`。
+
 ## コマンド
 | コマンド | 内容 |
 |---|---|
