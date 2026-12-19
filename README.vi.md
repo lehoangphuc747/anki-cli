@@ -10,11 +10,16 @@ Một file Python, không cần cài thư viện.
 - Anki đang chạy với add-on **Your Anki Connector** (mã AnkiWeb `345934930`). Anki CLI nói chuyện với add-on qua `127.0.0.1` cổng 8484, rồi 8766.
 
 ## Cài đặt
-Tải `anki.py` ở [bản release mới nhất](../../releases/latest) rồi chạy:
+Cài (có lệnh `anki`):
+
 ```bash
-python3 anki.py status
+pipx install git+https://github.com/lehoangphuc747/anki-cli
+anki status
 ```
-Tuỳ chọn: `alias anki='python3 /đường/dẫn/anki.py'`.
+
+Hoặc chạy thẳng một file, không cần cài: `python3 anki_cli.py status`.
+
+Script và AI agent: thêm `--json` vào mọi lệnh. Mã thoát: 0 ok, 1 lỗi từ Anki, 2 dùng sai, 3 không nối được Anki. Gợi ý Tab: `eval "$(anki completion bash)"` (cả zsh, fish).
 
 ## Lệnh
 | Lệnh | Việc làm |

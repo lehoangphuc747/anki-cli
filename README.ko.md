@@ -10,11 +10,16 @@
 - **Your Anki Connector** 애드온(AnkiWeb 코드 `345934930`)이 설치된 Anki가 실행 중이어야 합니다. Anki CLI는 `127.0.0.1`의 8484 포트(다음으로 8766)로 애드온과 통신합니다.
 
 ## 설치
-[최신 릴리스](../../releases/latest)에서 `anki.py`를 받아 실행합니다.
+설치(`anki` 명령이 생깁니다):
+
 ```bash
-python3 anki.py status
+pipx install git+https://github.com/lehoangphuc747/anki-cli
+anki status
 ```
-선택: `alias anki='python3 /경로/anki.py'`
+
+설치 없이 파일 하나로 실행할 수도 있습니다: `python3 anki_cli.py status`.
+
+스크립트와 AI 에이전트는 모든 명령에 `--json`을 붙입니다. 종료 코드: 0 성공, 1 Anki 오류, 2 사용법 오류, 3 Anki에 연결 불가. 탭 완성: `eval "$(anki completion bash)"` (zsh, fish도 가능).
 
 ## 명령
 | 명령 | 기능 |

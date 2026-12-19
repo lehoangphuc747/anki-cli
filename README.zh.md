@@ -10,11 +10,16 @@
 - 正在运行的 Anki，并安装 **Your Anki Connector** 插件（AnkiWeb 代码 `345934930`）。Anki CLI 通过 `127.0.0.1` 的 8484 端口（其次 8766）与插件通信。
 
 ## 安装
-从[最新发布版](../../releases/latest)下载 `anki.py` 并运行：
+安装（得到 `anki` 命令）：
+
 ```bash
-python3 anki.py status
+pipx install git+https://github.com/lehoangphuc747/anki-cli
+anki status
 ```
-可选：`alias anki='python3 /路径/anki.py'`。
+
+或不安装直接运行单文件：`python3 anki_cli.py status`。
+
+脚本和 AI 代理：任何命令加 `--json`。退出码：0 成功，1 Anki 报错，2 用法错误，3 连不上 Anki。Tab 补全：`eval "$(anki completion bash)"`（也支持 zsh、fish）。
 
 ## 命令
 | 命令 | 功能 |

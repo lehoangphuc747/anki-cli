@@ -10,11 +10,16 @@ One Python file, no dependencies.
 - Anki running with the **Your Anki Connector** add-on (AnkiWeb code `345934930`). Anki CLI talks to it on `127.0.0.1` port 8484, then 8766.
 
 ## Install
-Download `anki.py` from the [latest release](../../releases/latest) and run it:
+Install (gives you the `anki` command):
+
 ```bash
-python3 anki.py status
+pipx install git+https://github.com/lehoangphuc747/anki-cli
+anki status
 ```
-Optional: `alias anki='python3 /path/to/anki.py'`.
+
+Or run the single file without installing: `python3 anki_cli.py status`.
+
+Scripts and AI agents: add `--json` to any command. Exit codes: 0 ok, 1 Anki error, 2 usage, 3 Anki unreachable. Tab completion: `eval "$(anki completion bash)"` (also zsh, fish).
 
 ## Commands
 | Command | What it does |

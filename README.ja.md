@@ -10,11 +10,16 @@ Python ファイル 1 つだけで、依存ライブラリは不要です。
 - **Your Anki Connector** アドオン（AnkiWeb コード `345934930`）を入れた Anki を起動しておくこと。Anki CLI は `127.0.0.1` のポート 8484（次に 8766）でアドオンと通信します。
 
 ## インストール
-[最新リリース](../../releases/latest)から `anki.py` をダウンロードして実行します。
+インストール（`anki` コマンドが使えます）:
+
 ```bash
-python3 anki.py status
+pipx install git+https://github.com/lehoangphuc747/anki-cli
+anki status
 ```
-任意: `alias anki='python3 /パス/anki.py'`
+
+インストールせず単一ファイルでも実行できます: `python3 anki_cli.py status`。
+
+スクリプトや AI エージェントは任意のコマンドに `--json` を付けます。終了コード: 0 成功、1 Anki エラー、2 使い方の誤り、3 Anki に接続できない。タブ補完: `eval "$(anki completion bash)"`（zsh、fish も可）。
 
 ## コマンド
 | コマンド | 内容 |
