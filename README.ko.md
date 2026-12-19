@@ -27,8 +27,14 @@ python3 anki.py status
 | `actions [키워드]` | 애드온 액션 목록 (✎는 쓰기 동작) |
 | `call ACTION [json]` | 임의의 애드온 액션 호출 |
 | `import-reviews FILE [--write]` | 다른 곳에서 한 복습을 JSON 파일에서 기록. 기본은 시험 실행이며 `--write`를 붙여야 실제로 기록 |
+| `dialogs` | Anki 자체의 열린 대화 상자를 번호 붙은 컨트롤과 함께 나열 (AI 에이전트용) |
+| `click` / `check` / `uncheck` / `select` / `set` 컨트롤 [값] | 번호 또는 글자로 컨트롤을 누르거나 설정 (`--dialog ID`로 대화 상자 지정) |
+| `close-dialog` | 맨 앞 대화 상자 닫기 |
+| `shot [FILE] [--dialog main]` | 대화 상자 PNG 스크린샷 저장 |
 
 `import-reviews` 파일 형식: `[{"cardId": 1, "ease": 3, "time": 1797400000000, "durationMs": 4000}]` (ease 1-4, time은 Unix 밀리초).
+
+`dialogs`로 AI 에이전트가 Anki의 팝업("Update Add-ons", "Only one copy of Anki can sync…")에 응답할 수 있습니다. `anki dialogs`를 실행한 뒤 예: `anki uncheck "Elemental"`, `anki click OK`. 비밀번호는 읽지 않습니다.
 
 ## 안전
 쓰기 명령은 열려 있는 프로필을 변경합니다. 먼저 백업하고 시험 실행을 하며, 필요하면 Anki의 편집 › 실행 취소를 사용하세요. `ANKIVN_URL`로 주소를 고정할 수 있습니다.

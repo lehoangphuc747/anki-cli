@@ -27,8 +27,14 @@ python3 anki.py status
 | `actions [关键字]` | 列出插件操作（✎ 表示会写入） |
 | `call ACTION [json]` | 调用任意插件操作 |
 | `import-reviews 文件 [--write]` | 从 JSON 文件记录在别处完成的复习；默认仅试运行，加 `--write` 才真正写入 |
+| `dialogs` | 列出 Anki 自身已打开的对话框及编号控件（供 AI 代理使用） |
+| `click` / `check` / `uncheck` / `select` / `set` 控件 [值] | 按编号或文字点击或设置控件（`--dialog ID` 指定对话框） |
+| `close-dialog` | 关闭最前面的对话框 |
+| `shot [文件] [--dialog main]` | 保存对话框的 PNG 截图 |
 
 `import-reviews` 文件格式：`[{"cardId": 1, "ease": 3, "time": 1797400000000, "durationMs": 4000}]`（ease 为 1-4，time 为 Unix 毫秒）。
+
+`dialogs` 让 AI 代理可以回应 Anki 的弹窗（"Update Add-ons"、"Only one copy of Anki can sync…"）：先运行 `anki dialogs`，再如 `anki uncheck "Elemental"` 和 `anki click OK`。不会读取密码。
 
 ## 安全
 写入类命令会修改当前打开的配置文件。请先备份、先试运行，必要时使用 Anki 的 编辑 › 撤销。设置 `ANKIVN_URL` 可强制使用某个地址。

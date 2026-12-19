@@ -27,8 +27,14 @@ Tuỳ chọn: `alias anki='python3 /đường/dẫn/anki.py'`.
 | `actions [từ khoá]` | liệt kê action của add-on (✎ là action ghi) |
 | `call ACTION [json]` | gọi action bất kỳ của add-on |
 | `import-reviews FILE [--write]` | ghi lượt ôn làm ở nơi khác từ file JSON; mặc định chỉ chạy thử, thêm `--write` để ghi thật |
+| `dialogs` | liệt kê hộp thoại của chính Anki đang mở, có đánh số điều khiển (cho AI agent) |
+| `click` / `check` / `uncheck` / `select` / `set` ĐIỀU_KHIỂN [GIÁ_TRỊ] | bấm hoặc đặt một điều khiển theo số hoặc chữ (`--dialog ID` để chọn hộp) |
+| `close-dialog` | đóng hộp thoại đang ở trước |
+| `shot [FILE] [--dialog main]` | lưu ảnh PNG của hộp thoại |
 
 File cho `import-reviews`: `[{"cardId": 1, "ease": 3, "time": 1797400000000, "durationMs": 4000}]` (ease 1-4, time là unix mili giây).
+
+`dialogs` cho AI agent trả lời các popup của Anki ("Update Add-ons", "Only one copy of Anki can sync…"): chạy `anki dialogs`, rồi ví dụ `anki uncheck "Elemental"` và `anki click OK`. Mật khẩu không bao giờ bị đọc.
 
 ## An toàn
 Lệnh ghi sẽ thay đổi profile đang mở. Hãy sao lưu trước, chạy thử (dry run) trước, và dùng Edit › Undo của Anki khi cần. Đặt `ANKIVN_URL` để ép dùng một địa chỉ.

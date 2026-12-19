@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Anki CLI — made by ankivn.com (MIT License)
+"""Anki CLI — made by ankivn.com
 
 Command line for Anki through the "Your Anki Connector" add-on (port 8484, then 8766).
 Python 3.8+, standard library only.   Env: ANKIVN_URL to force one address.
@@ -11,7 +11,7 @@ import sys
 import urllib.error
 import urllib.request
 
-NAME, VERSION, CREDIT = 'Anki CLI', '0.1.0', 'made by ankivn.com'
+NAME, VERSION, CREDIT = 'Anki CLI', '0.2.0', 'made by ankivn.com'
 URLS = [os.environ['ANKIVN_URL']] if os.environ.get('ANKIVN_URL') else ['http://127.0.0.1:8484', 'http://127.0.0.1:8766']
 
 
@@ -84,6 +84,40 @@ def cmd_call(a):
     show(call(a.action, json.loads(a.json) if a.json else {}))
 
 
+def cmd_dialogs(a):
+    ds = call('ankivnDialogs')
+    if not ds:
+        print('no dialog is open')
+    for w in ds:
+        print('[%s] %s  (%s%s)' % (w['id'], w['title'] or '(untitled)', w['class'], ', modal' if w['modal'] else ''))
+        for t in w['text']:
+            print('  "%s"' % t)
+        for c in w['controls']:
+            extra = (' [%s]' % ('x' if c['checked'] else ' ')) if 'checked' in c else ''
+            print('  %2d  %-8s %s%s' % (c['id'], c['kind'], c['text'], extra))
+
+
+def cmd_act(a):
+    p = {'action': a.cmd_name, 'control': int(a.control) if a.control.isdigit() else a.control}
+    if a.value is not None:
+        p['value'] = a.value
+    if a.dialog:
+        p['dialog'] = a.dialog
+    show(call('ankivnDialogAct', p))
+
+
+def cmd_close(a):
+    show(call('ankivnDialogAct', {'action': 'close', **({'dialog': a.dialog} if a.dialog else {})}))
+
+
+def cmd_shot(a):
+    import base64
+    r = call('ankivnDialogShot', {'dialog': a.dialog} if a.dialog else {})
+    with open(a.out, 'wb') as f:
+        f.write(base64.b64decode(r['png']))
+    print('%s  %dx%d  -> %s' % (r['dialog'], r['width'], r['height'], a.out))
+
+
 def cmd_import(a):
     with open(a.file, encoding='utf-8') as f:
         reviews = json.load(f)
@@ -125,6 +159,22 @@ def main():
     i.add_argument('file')
     i.add_argument('--write', action='store_true')
     i.set_defaults(f=cmd_import)
+    sub.add_parser('dialogs', help="list Anki's open dialogs with numbered controls").set_defaults(f=cmd_dialogs)
+    for name, hlp in (('click', 'press a button (by number or text)'), ('check', 'tick a checkbox or list item'),
+                      ('uncheck', 'untick a checkbox or list item'), ('select', 'select a list item'), ('set', 'set an input, text box or choice')):
+        k = sub.add_parser(name, help=hlp)
+        k.add_argument('control', help='number from `anki dialogs`, or its text')
+        if name == 'set':
+            k.add_argument('value')
+        k.add_argument('--dialog', help='dialog id (default: the one in front)')
+        k.set_defaults(f=cmd_act, cmd_name=name, **({} if name == 'set' else {'value': None}))
+    k = sub.add_parser('close-dialog', help='close the dialog in front')
+    k.add_argument('--dialog')
+    k.set_defaults(f=cmd_close)
+    k = sub.add_parser('shot', help='save a PNG of a dialog (or --dialog main)')
+    k.add_argument('out', nargs='?', default='anki-dialog.png')
+    k.add_argument('--dialog')
+    k.set_defaults(f=cmd_shot)
     a = ap.parse_args()
     if not a.cmd:
         print('%s — %s\n' % (NAME, CREDIT))

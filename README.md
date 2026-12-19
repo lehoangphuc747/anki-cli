@@ -27,8 +27,14 @@ Optional: `alias anki='python3 /path/to/anki.py'`.
 | `actions [filter]` | list add-on actions (✎ = writes) |
 | `call ACTION [json]` | call any add-on action |
 | `import-reviews FILE [--write]` | record reviews done elsewhere from a JSON file; dry run unless `--write` |
+| `dialogs` | list Anki's own open dialogs with numbered controls (for AI agents) |
+| `click` / `check` / `uncheck` / `select` / `set` CONTROL [VALUE] | press or set a control by number or text (`--dialog ID` to pick one) |
+| `close-dialog` | close the dialog in front |
+| `shot [FILE] [--dialog main]` | save a PNG of a dialog |
 
 `import-reviews` file: `[{"cardId": 1, "ease": 3, "time": 1797400000000, "durationMs": 4000}]` (ease 1-4, time in unix ms).
+
+`dialogs` lets an AI agent answer Anki's pop-ups ("Update Add-ons", "Only one copy of Anki can sync…"): run `anki dialogs`, then e.g. `anki uncheck "Elemental"` and `anki click OK`. Passwords are never read.
 
 ## Safety
 Writing commands change your open profile. Back up first, run the dry run, and use Anki's Edit › Undo if needed. Set `ANKIVN_URL` to force one address.

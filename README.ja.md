@@ -27,8 +27,14 @@ python3 anki.py status
 | `actions [キーワード]` | アドオンのアクション一覧（✎ は書き込み） |
 | `call ACTION [json]` | 任意のアクションを呼び出す |
 | `import-reviews FILE [--write]` | 別の場所で行った復習を JSON から記録。既定はドライランで、`--write` を付けると実際に書き込む |
+| `dialogs` | Anki 自身の開いているダイアログを番号付きコントロールで一覧表示（AI エージェント向け） |
+| `click` / `check` / `uncheck` / `select` / `set` コントロール [値] | 番号または文字でコントロールを操作（`--dialog ID` でダイアログを指定） |
+| `close-dialog` | 最前面のダイアログを閉じる |
+| `shot [FILE] [--dialog main]` | ダイアログの PNG スクリーンショットを保存 |
 
 `import-reviews` のファイル形式: `[{"cardId": 1, "ease": 3, "time": 1797400000000, "durationMs": 4000}]`（ease は 1〜4、time は Unix ミリ秒）。
+
+`dialogs` で AI エージェントが Anki のポップアップ（"Update Add-ons"、"Only one copy of Anki can sync…"）に応答できます。`anki dialogs` を実行し、例えば `anki uncheck "Elemental"` と `anki click OK` を使います。パスワードは読み取りません。
 
 ## 安全について
 書き込み系コマンドは開いているプロファイルを変更します。先にバックアップを取り、ドライランを実行し、必要なら Anki の 編集 › 元に戻す を使ってください。`ANKIVN_URL` でアドレスを固定できます。
