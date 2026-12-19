@@ -40,8 +40,17 @@ Repo: https://github.com/lehoangphuc747/anki-cli
 4. Anki must be open with the "Your Anki Connector" add-on (AnkiWeb code 345934930).
    If `anki status` says it cannot reach Anki, tell me to install the add-on and restart Anki. Do not install anything else.
 5. Run: anki status   and show me the result.
+6. Then add the skill: npx skills add lehoangphuc747/anki-cli
 From now on use `anki --json <command>` for scripts; `anki --help` lists every command.
 Never write to my collection (import-reviews --write, call with a write action) without asking me first.
+```
+
+## AI 에이전트용 스킬
+
+스킬(SKILL.md)로 에이전트에게 명령과 안전 규칙을 알려줍니다:
+
+```bash
+npx skills add lehoangphuc747/anki-cli
 ```
 
 ## 명령
