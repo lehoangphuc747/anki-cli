@@ -53,6 +53,8 @@ Never write to my collection (import-reviews --write, call with a write action) 
 npx skills add lehoangphuc747/anki-cli
 ```
 
+클릭이 편하다면 `anki ui`. 브라우저에 작은 페이지가 열려 상태, 프로필(Switch), 기한 덱, Anki 자체 대화상자 버튼을 쓸 수 있습니다. 127.0.0.1에서만 열리고 주소에 비밀 토큰이 붙습니다.
+
 ## 명령
 | 명령 | 기능 |
 |---|---|

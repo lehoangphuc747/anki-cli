@@ -53,6 +53,8 @@ Never write to my collection (import-reviews --write, call with a write action) 
 npx skills add lehoangphuc747/anki-cli
 ```
 
+マウス派なら `anki ui`。ブラウザに小さなページが開き、状態、プロファイル（Switch）、期限のデッキ、Anki 本体のダイアログ用ボタンが使えます。127.0.0.1 のみで待ち受け、アドレスは秘密のトークン付きです。
+
 ## コマンド
 | コマンド | 内容 |
 |---|---|

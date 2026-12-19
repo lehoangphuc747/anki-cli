@@ -53,6 +53,8 @@ Never write to my collection (import-reviews --write, call with a write action) 
 npx skills add lehoangphuc747/anki-cli
 ```
 
+想用鼠标？`anki ui` 会在浏览器打开一个小页面：状态、配置文件（Switch）、到期牌组，以及 Anki 原生对话框的按钮。仅监听 127.0.0.1，地址带随机密钥。
+
 ## 命令
 | 命令 | 功能 |
 |---|---|

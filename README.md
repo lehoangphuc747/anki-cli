@@ -55,6 +55,8 @@ npx skills add lehoangphuc747/anki-cli
 
 Prefer clicking? `anki ui` opens a small page in your browser: status, profiles (Switch), decks due, and live buttons for Anki's own dialogs. It only listens on 127.0.0.1 with a secret address.
 
+Prefer clicking? `anki ui` opens a small page in your browser: status, profiles (Switch), decks due, and live buttons for Anki's own dialogs. It only listens on 127.0.0.1 with a secret address.
+
 ## Commands
 | Command | What it does |
 |---|---|

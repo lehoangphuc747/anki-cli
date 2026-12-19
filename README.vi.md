@@ -53,6 +53,8 @@ Skill (SKILL.md) để agent biết các lệnh và luật an toàn:
 npx skills add lehoangphuc747/anki-cli
 ```
 
+Thích bấm chuột? `anki ui` mở một trang nhỏ trong trình duyệt: trạng thái, profile (nút Switch), deck đến hạn và nút bấm cho các hộp thoại của Anki. Chỉ nghe ở 127.0.0.1, địa chỉ có mã bí mật.
+
 ## Lệnh
 | Lệnh | Việc làm |
 |---|---|
