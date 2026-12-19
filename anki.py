@@ -11,7 +11,7 @@ import sys
 import urllib.error
 import urllib.request
 
-NAME, VERSION, CREDIT = 'Anki CLI', '0.1', 'made by ankivn.com'
+NAME, VERSION, CREDIT = 'Anki CLI', '0.1.0', 'made by ankivn.com'
 URLS = [os.environ['ANKIVN_URL']] if os.environ.get('ANKIVN_URL') else ['http://127.0.0.1:8484', 'http://127.0.0.1:8766']
 
 
