@@ -72,10 +72,14 @@ Prefer clicking? `anki ui` opens a small page in your browser: status, profiles 
 | `click` / `check` / `uncheck` / `select` / `set` CONTROL [VALUE] | press or set a control by number or text (`--dialog ID` to pick one) |
 | `close-dialog` | close the dialog in front |
 | `shot [FILE] [--dialog main]` | save a PNG of a dialog |
+| `update` | check GitHub for a newer release |
 
 `import-reviews` file: `[{"cardId": 1, "ease": 3, "time": 1797400000000, "durationMs": 4000}]` (ease 1-4, time in unix ms).
 
 `dialogs` lets an AI agent answer Anki's pop-ups ("Update Add-ons", "Only one copy of Anki can sync…"): run `anki dialogs`, then e.g. `anki uncheck "Elemental"` and `anki click OK`. Passwords are never read.
+
+## Updates
+After a command, in a terminal, the CLI prints one line on stderr if a newer GitHub release exists. It asks GitHub at most once a day and sends no data about you. Turn it off with `ANKI_NO_UPDATE_CHECK=1` (also off with `-q`, `--json`, or when stderr is not a terminal). `anki update` checks on demand.
 
 ## Safety
 Writing commands change your open profile. Back up first, run the dry run, and use Anki's Edit › Undo if needed. Set `ANKIVN_URL` to force one address.

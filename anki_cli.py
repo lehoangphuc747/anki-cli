@@ -12,10 +12,13 @@ import base64
 import json
 import os
 import sys
+import time
 import urllib.error
 import urllib.request
 
-NAME, VERSION, CREDIT = 'Anki CLI', '0.3.0', 'made by ankivn.com'
+NAME, VERSION, CREDIT = 'Anki CLI', '0.3.1', 'made by ankivn.com'
+RELEASE_API = os.environ.get('ANKI_UPDATE_URL', 'https://api.github.com/repos/lehoangphuc747/anki-cli/releases/latest')
+UPDATE_CACHE = os.path.join(os.path.expanduser('~'), '.anki-cli-update.json')
 DEFAULT_URLS = ['http://127.0.0.1:8484', 'http://127.0.0.1:8766']
 
 
@@ -277,6 +280,53 @@ def cmd_ui(a):
         pass
 
 
+def _ver(v):
+    return tuple(int(x) for x in v.lstrip('v').split('.') if x.isdigit())
+
+
+def latest_release(timeout=3):
+    """(version, page) of the newest GitHub release; the only call this CLI makes to the internet (no user data sent)."""
+    req = urllib.request.Request(RELEASE_API, headers={'User-Agent': 'anki-cli', 'Accept': 'application/vnd.github+json'})
+    with urllib.request.urlopen(req, timeout=timeout) as r:
+        d = json.load(r)
+    return d['tag_name'].lstrip('v'), d.get('html_url', '')
+
+
+def update_line(new, page):
+    return 'Anki CLI %s is out (you have %s). Upgrade: pipx upgrade anki-cli   (or download %s)' % (new, VERSION, page)
+
+
+def cmd_update(a):
+    try:
+        new, page = latest_release(10)
+    except (urllib.error.URLError, OSError, ValueError, KeyError) as e:
+        raise CliError('cannot check GitHub for updates (%s)' % e, 1)
+    newer = _ver(new) > _ver(VERSION)
+    emit(a, {'current': VERSION, 'latest': new, 'updateAvailable': newer, 'url': page},
+         lambda d: print(update_line(new, page) if newer else 'Anki CLI %s is up to date.' % VERSION))
+
+
+def update_notice(a):
+    """One stderr line when a newer release exists. Checks GitHub at most once a day; off with ANKI_NO_UPDATE_CHECK=1, -q, --json or a non-terminal stderr."""
+    if a.quiet or a.json or os.environ.get('ANKI_NO_UPDATE_CHECK') or not sys.stderr.isatty():
+        return
+    try:
+        c = json.load(open(UPDATE_CACHE))
+    except (OSError, ValueError):
+        c = {}
+    if time.time() - c.get('t', 0) > 86400:
+        try:
+            c = dict(zip('vu', latest_release(2)), t=time.time())
+        except (urllib.error.URLError, OSError, ValueError, KeyError):
+            c = dict(c, t=time.time())  # offline: try again tomorrow, stay silent
+        try:
+            json.dump(c, open(UPDATE_CACHE, 'w'))
+        except OSError:
+            pass
+    if c.get('v') and _ver(c['v']) > _ver(VERSION):
+        print(update_line(c['v'], c.get('u', '')), file=sys.stderr)
+
+
 COMPLETION = {
     'bash': '_anki() { local c; c=$(anki completion --words "${COMP_WORDS[@]:1:COMP_CWORD-1}" 2>/dev/null); COMPREPLY=($(compgen -W "$c" -- "${COMP_WORDS[COMP_CWORD]}")); }\ncomplete -F _anki anki',
     'zsh': '_anki() { reply=(${(f)"$(anki completion --words ${words[2,CURRENT-1]} 2>/dev/null | tr " " "\\n")"}); }\ncompctl -K _anki anki',
@@ -348,6 +398,7 @@ def build():
     k = add('ui', cmd_ui, 'open a small web page: status, profiles, decks, and buttons for Anki dialogs')
     k.add_argument('--port', type=int, default=0, help='port (default: any free one)')
     k.add_argument('--no-open', action='store_true', help="do not open the browser, just print the address")
+    add('update', cmd_update, 'check GitHub for a newer release')
     k = add('completion', cmd_completion, 'print a shell completion script: eval "$(anki completion bash)"')
     k.add_argument('shell', nargs='?', choices=sorted(COMPLETION))
     k.add_argument('--words', nargs='*', help=argparse.SUPPRESS)
@@ -371,6 +422,8 @@ def main(argv=None):
     try:
         a.f(a)
         sys.stdout.flush()
+        if a.cmd != 'update':
+            update_notice(a)
     except CliError as e:
         print('anki: error: %s' % e, file=sys.stderr)
         return e.code

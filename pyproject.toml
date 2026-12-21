@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anki-cli"
-version = "0.3.0"
+version = "0.3.1"
 description = "Anki CLI — command line for Anki (Your Anki Connector add-on), made by ankivn.com"
 readme = "README.md"
 license = { text = "MIT" }

@@ -14,6 +14,13 @@ RESULTS = {
 
 
 class H(BaseHTTPRequestHandler):
+    def do_GET(self):  # fake GitHub "latest release"
+        body = json.dumps({'tag_name': 'v9.9.9', 'html_url': 'https://example.test/r'}).encode()
+        self.send_response(200)
+        self.send_header('Content-Length', str(len(body)))
+        self.end_headers()
+        self.wfile.write(body)
+
     def do_POST(self):
         req = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
         out = {'result': RESULTS[req['action']], 'error': None} if req['action'] in RESULTS else {'result': None, 'error': 'unknown action'}
@@ -57,6 +64,16 @@ class T(unittest.TestCase):
         self.assertIn('due now : new 1 · learning 2 · review 3', out)
         code, out, _ = self.r('status', '--json')  # flag also after the command
         self.assertEqual(json.loads(out)['due'], {'n': 1, 'l': 2, 'r': 3})
+
+    def test_update_check(self):
+        old, anki_cli.RELEASE_API = anki_cli.RELEASE_API, self.url + '/latest'
+        try:
+            code, out, _ = run('update', '--json')
+            d = json.loads(out)
+            self.assertEqual((code, d['latest'], d['updateAvailable']), (0, '9.9.9', True))
+            self.assertIn('Upgrade', run('update')[1])
+        finally:
+            anki_cli.RELEASE_API = old
 
     def test_decks_filters(self):
         _, out, _ = self.r('decks', '--due')
